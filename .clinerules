@@ -1,0 +1,20 @@
+# Solana Nexus Infra — Project Conventions
+
+## Architecture
+- This is a Solana transaction pipeline infrastructure project.
+- TypeScript strict mode, ES2022 target, NodeNext module resolution.
+- All code must be explicitly typed — no `any`, no implied generics.
+- Follow layered architecture: config → core → infra → pipeline → ai.
+
+## Coding Standards
+- Use `EventEmitter` from Node's `events` module for pub/sub patterns.
+- All stream handling must implement backpressure-aware patterns.
+- Use `zod` for runtime environment validation.
+- Errors must be typed with discriminated unions, never `Error` directly.
+- No `console.log` in production code — use the telemetry types instead.
+
+## Dependencies
+- `@triton-one/yellowstone-grpc` — Geyser gRPC streaming client.
+- `@solana/web3.js` — Solana RPC and keypair utilities.
+- `dotenv` — environment loading.
+- `zod` — schema validation.
